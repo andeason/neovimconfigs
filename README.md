@@ -18,6 +18,10 @@ Pyright is currently enabled.  To use the LSP, you will also need to have python
 pip install pyright
 tsc is also set.
 npm install -g typescript-language-server typescript@6
+
+I also have DAP configured.  Currently, https://github.com/microsoft/vscode-js-debug is being used.
+To use, install the file and have the DAP setup point to it.  For me, this isn't a problem since I have a general format for devices.
+
 ### Install Neovim
 
 Kickstart.nvim targets *only* the latest
