@@ -413,6 +413,7 @@ do
       { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
       { '<leader>t', group = '[T]oggle' },
       { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
+      { '<leader>o', group = '[O]ptions', mode = {'n'}},
       { 'gr', group = 'LSP Actions', mode = { 'n' } },
     },
   }
@@ -1033,3 +1034,55 @@ end
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
+--
+--DAP.
+--Note that I am having issues directly pulling from codeberg, so instead i'm pulling directly from the github.
+--If this version gets abandoned, we need to change later.
+
+--Setup neotest and others.
+vim.pack.add({"https://github.com/nvim-neotest/neotest.git"})
+vim.pack.add({"https://github.com/nvim-neotest/nvim-nio"})
+--Test runners.
+vim.pack.add({"https://github.com/AkisArou/neotest-nodejs"})
+require("neotest").setup({
+  adapters = {
+    require("neotest-nodejs")({
+      nodeCommand = "node",
+    }),
+  },
+})
+
+vim.pack.add({"https://github.com/mfussenegger/nvim-dap.git"})
+dap = require("dap")
+dap.adapters["pwa-node"] = {
+  type = "server",
+  host = "localhost",
+  port = "${port}",
+  executable = {
+    command = "node",
+    args={"/home/andeason/ProgrammingProjects/NvimSetups/js-debug/src/dapDebugServer.js", "${port}"},
+  }
+}
+
+dap.configurations.javascript = {
+  {
+    type="pwa-node",
+    request="launch",
+    name="Launch File",
+    program= "${file}",
+    cwd="${workspaceFolder}"
+  },
+}
+
+
+vim.pack.add({"https://github.com/rcarriga/nvim-dap-ui.git"})
+dapui = require("dapui")
+dapui.setup()
+
+vim.keymap.set("n", "<leader>od", function() dap.continue() dapui.open() end, {desc="[O]ptions [D]ebugger"})
+vim.keymap.set("n", "<leader>os", function() dap.set_breakpoint() end, {desc="[O]ptions [S]et breakpoint"})
+vim.keymap.set("n", "<leader>or", function() dap.clear_breakpoints() end, {desc="[O]ptions [C]lear breakpoint"})
+vim.keymap.set("n", "<leader>ox", function() dap.close() dapui.close() end, {desc="[O]ptions [X]terminate Debugger"})
+
+
+
